@@ -13,14 +13,14 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/h
 #
 # Set wlan device: the rtl8812au / wifibroadcast setup
 #
-fw_setenv wlandev rtl8812au-generic
+fw_setenv wlandev rtl8812eu-generic
 #
 #
 # Set custom majestic settings
 #
 # The IMX335 is wired with two MIPI lanes; the osdrv configs are four-lane.
 #
-cli -s .isp.sensorConfig /etc/sensors/imx335_i2c_5M_2lane.ini
+cli -s .isp.sensorConfig /etc/sensors/imx335_i2c_5M.ini
 #
 # IR-cut: a two-input H-bridge on GPIO0_1 (1) and GPIO1_1 (9), the pair the
 # stock hw.cfg names (ircut_gpio_p/n). It needs both inputs driven; a lone pin
