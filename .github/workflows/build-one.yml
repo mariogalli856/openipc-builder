@@ -183,6 +183,10 @@ jobs:
             # would end the step here, before the retry or the rc=64 check.
             rc=0
             bash builder.sh ${NAME} || rc=$?
+            
+            echo "=== Top 50 largest files in target ==="
+            find openipc/output/target -type f -exec du -h {} + | sort -rh | head -n 50 || true
+
             [ ${rc} -eq 0 ] && break
             if [ ${rc} -eq 64 ]; then
               # builder.sh reserves 64 for a firmware ref that does not
@@ -203,7 +207,7 @@ jobs:
           cd openipc
 
           echo "=== Top 50 largest files in target ==="
-          find output/target -type f -exec du -h {} + | sort -rh | head -n 50 || true
+          find openipc/output/target -type f -exec du -h {} + | sort -rh | head -n 50 || true
 
           # Record the firmware source that actually produced the image so
           # a fork/moving-ref build can be reconstructed from the release.
