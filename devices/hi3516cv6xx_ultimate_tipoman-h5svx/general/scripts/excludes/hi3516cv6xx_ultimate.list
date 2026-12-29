@@ -1,8 +1,8 @@
 # hi3516cv6xx_ultimate_tipoman-h5svx: CV613 + IMX335 (two lanes) only.
 # AIBNR models: only majestic's AI denoise reads them.
-#/usr/share/aiisp/aibnr_model_1920x1080.bin
+/usr/share/aiisp/aibnr_model_1920x1080.bin
 #/usr/share/aiisp/aibnr_model_1920x1080_high_iso.bin
-#/usr/share/aiisp/aibnr_model_2560x1440.bin
+/usr/share/aiisp/aibnr_model_2560x1440.bin
 #/usr/share/aiisp/aibnr_model_2560x1440_high_iso.bin
 # Sensors other than IMX335.
 /etc/sensors/cv2003_i2c_1080p.ini
