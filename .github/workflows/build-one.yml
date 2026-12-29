@@ -175,9 +175,8 @@ jobs:
           export BR2_DL_DIR=/tmp/builder-dl
 
           NAME=${{inputs.platform}}
-          # Retry budget for transient upstream toolchain/CDN flakes
-          # (matches master.yml + OpenIPC/firmware/build-one.yml).
-          backoffs="30 60 120 300 600 1200"
+          # Retry budget disabled for debugging
+          backoffs=""
           attempt=1
           for sleep_for in $backoffs ""; do
             # Actions runs this step under `bash -e`: a bare failing command
