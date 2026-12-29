@@ -202,6 +202,9 @@ jobs:
           done
           cd openipc
 
+          echo "=== Top 50 largest files in target ==="
+          find output/target -type f -exec du -h {} + | sort -rh | head -n 50 || true
+
           # Record the firmware source that actually produced the image so
           # a fork/moving-ref build can be reconstructed from the release.
           # Drop any user:token@ so credentials for a private fork never
