@@ -1,8 +1,8 @@
 # hi3516cv6xx_ultimate_tipoman-h5svx: CV613 + IMX335 (two lanes) only.
 # AIBNR models: only majestic's AI denoise reads them.
-/usr/share/aiisp/aibnr_model_1920x1080.bin
+#/usr/share/aiisp/aibnr_model_1920x1080.bin
 /usr/share/aiisp/aibnr_model_1920x1080_high_iso.bin
-/usr/share/aiisp/aibnr_model_2560x1440.bin
+#/usr/share/aiisp/aibnr_model_2560x1440.bin
 /usr/share/aiisp/aibnr_model_2560x1440_high_iso.bin
 # Sensors other than IMX335.
 /etc/sensors/cv2003_i2c_1080p.ini
@@ -32,6 +32,13 @@
 /etc/sensors/sc850sl_i2c_8M.ini
 /etc/sensors/sp2308_i2c_1080p.ini
 /etc/sensors/vs4388_i2c_4M.ini
+
+#2lane profiles
+/etc/sensors/imx335_i2c_5M_2lane.ini
+/etc/sensors/modes/imx335_2lane_1440p60.ini
+/etc/sensors/modes/imx335_2lane_40.ini
+/etc/sensors/modes/imx335_2lane_45.ini
+
 /usr/lib/sensors/libsns_cv2003.so
 /usr/lib/sensors/libsns_gc2063.so
 /usr/lib/sensors/libsns_gc4023.so
@@ -113,3 +120,16 @@
 /usr/lib/libpcre2-posix.so.3
 /usr/lib/libpcre2-posix.so.3.0.4
 /usr/share/glib-2.0/valgrind/glib.supp
+
+
+######################################
+######  Remove AI model files: #######
+
+#People recognition
+/usr/share/majestic/npu/yolov8n.om
+
+#Licence plate recognition
+/usr/share/majestic/npu/lpr_rec.om
+/usr/share/majestic/npu/lpr_dec.bin
+/usr/share/majestic/npu/lpr_spotter.om
+######################################
