@@ -175,15 +175,18 @@ jobs:
           export BR2_DL_DIR=/tmp/builder-dl
 
           NAME=${{inputs.platform}}
-          # Retry budget for transient upstream toolchain/CDN flakes
-          # (matches master.yml + OpenIPC/firmware/build-one.yml).
-          backoffs="30 60 120 300 600 1200"
+          # Retry budget disabled for debugging
+          backoffs=""
           attempt=1
           for sleep_for in $backoffs ""; do
             # Actions runs this step under `bash -e`: a bare failing command
             # would end the step here, before the retry or the rc=64 check.
             rc=0
             bash builder.sh ${NAME} || rc=$?
+            
+            echo "=== Top 50 largest files in target ==="
+            find openipc/output/target -type f -exec du -h {} + | sort -rh | head -n 50 || true
+
             [ ${rc} -eq 0 ] && break
             if [ ${rc} -eq 64 ]; then
               # builder.sh reserves 64 for a firmware ref that does not
@@ -202,6 +205,9 @@ jobs:
             attempt=$((attempt + 1))
           done
           cd openipc
+
+          echo "=== Top 50 largest files in target ==="
+          find openipc/output/target -type f -exec du -h {} + | sort -rh | head -n 50 || true
 
           # Record the firmware source that actually produced the image so
           # a fork/moving-ref build can be reconstructed from the release.
