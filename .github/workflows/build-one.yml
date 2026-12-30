@@ -4,6 +4,7 @@ on:
     inputs:
       platform:
         description: 'Platform to build (e.g. hi3518ev200_lite_switcam-hs303-v2)'
+        default: 'hi3516cv6xx_wfbng_stefano-h5svx-v2'
         required: true
       commit:
         description: 'Builder commit SHA to build (optional; defaults to current branch HEAD). Use this from `git bisect run` or for one-off historic rebuilds.'
@@ -13,6 +14,7 @@ on:
         required: false
       firmware_repo:
         description: 'Firmware repo URL to clone (defaults to OpenIPC/firmware). Point at a fork to build unmerged changes together with firmware_ref.'
+        default: 'https://github.com/mariogalli856/openipc-firmware.git'
         required: false
       request_issue:
         description: 'Issue number of a firmware explorer build request (optional). Its "Defconfig fragment" is appended to the device defconfig, and the result is posted back on the issue.'
